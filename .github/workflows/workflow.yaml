@@ -1,0 +1,13 @@
+name: TCG testplay app Deploy
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  Auto Deploy:
+    name: Workflows
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "hello world!!"
