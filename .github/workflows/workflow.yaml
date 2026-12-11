@@ -10,4 +10,19 @@ jobs:
     name: Workflows
     runs-on: ubuntu-latest
     steps:
-      - run: echo "hello world!!"
+      - name: os-setup
+        uses: actions/checkout@v7
+
+      - name: node installation
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
+      - name: npm install
+        run: npm install
+
+      - name: Vitest install
+        run: npm install --save-dev vitest
+
+      - name: auto test
+        run: npm run test
