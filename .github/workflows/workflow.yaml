@@ -6,7 +6,7 @@ on:
       - main
 
 jobs:
-  Auto Deploy:
+  auto_deploy:
     name: Workflows
     runs-on: ubuntu-latest
     steps:
