@@ -1,3 +1,3 @@
 export interface DeckParams {
-  params: { id: string };
+  params: { id: Promise<string>, name: Promise<string> };
 }

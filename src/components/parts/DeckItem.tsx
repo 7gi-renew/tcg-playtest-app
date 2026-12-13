@@ -1,19 +1,13 @@
-import Link from 'next/link';
-import React from 'react'
+import { DeckParams } from "@/src/types/DeckParams";
 
-interface Params {
-  params: { id: string };
-}
 
-async function DeckItem({ params }: Params) {
+export default async function DeckItem({ params }: DeckParams) {
   const { id } = await params;
 
   return (
     <>
       <p>デッキID：{id}</p>
-      <Link href={`/decks/${id}/detail`}>デッキ詳細の詳細へのリンク</Link>
+      <p></p>
     </>
   )
 }
-
-export default DeckItem
