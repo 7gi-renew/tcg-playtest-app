@@ -1,29 +1,19 @@
+import DeckItem from "@/src/components/parts/DeckItem";
 import { Suspense } from "react";
+import { DeckParams } from "@/src/types/DeckParams";
 
-interface Params {
-  params: { id: string };
-}
 
-async function DeckID({ params }: Params) {
-  const { id } = await params;
-
-  return (
-    <>
-      <p>デッキID：{id}</p>
-    </>
-  )
-}
-
-export default function Page({ params }: Params) {
+export default function Page({ params }: DeckParams) {
 
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
       <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
         <p>これはデッキ詳細のページです</p>
         <Suspense>
-          <DeckID params={params} />
+          <DeckItem params={params} />
         </Suspense>
+
       </main>
-    </div>
+    </div >
   );
 }

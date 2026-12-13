@@ -6,6 +6,7 @@ export default function Page() {
       <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
         <p>これはデッキ一覧のページです</p>
         <Link href="/decks/first">デッキ1へのリンク</Link>
+        <Link href="/decks/second">デッキ2へのリンク</Link>
       </main>
     </div>
   );
