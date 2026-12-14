@@ -1,4 +1,3 @@
-
 import DeckItem from "@/src/components/parts/DeckItem";
 import { DeckParams } from "@/src/types/DeckParams";
 import { Suspense } from "react";
