@@ -2,11 +2,9 @@ import Link from 'next/link';
 
 export default function Page() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <p>テキスト</p>
-        <Link href="/decks/">デッキページへのリンク</Link>
-      </main>
-    </div>
+    <>
+      <p>テキスト</p>
+      <Link href="/groups/games/decks">デッキページへのリンク</Link>
+    </>
   );
 }
