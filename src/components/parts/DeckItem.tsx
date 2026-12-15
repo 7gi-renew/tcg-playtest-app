@@ -3,9 +3,9 @@ import { deckListsData } from "@/src/data/DeckListData";
 import { notFound } from "next/navigation";
 
 export default async function DeckItem({ params }: DeckParams) {
-  const { id } = await params;
+  const { deckID } = await params;
 
-  const deckData = deckListsData.find((elem) => elem.id === Number(id));
+  const deckData = deckListsData.find((elem) => elem.deckID === Number(deckID));
 
   if (!deckData) {
     notFound();
@@ -13,8 +13,8 @@ export default async function DeckItem({ params }: DeckParams) {
 
   return (
     <>
-      <p>デッキID：{id}</p>
-      <p>デッキ名：{deckData.name}</p>
+      <p>デッキID：{deckID}</p>
+      <p>デッキ名：{deckData.deckName}</p>
     </>
   )
 }

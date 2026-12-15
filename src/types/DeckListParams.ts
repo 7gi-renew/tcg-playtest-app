@@ -1,4 +1,4 @@
 export interface DeckListParams {
-  id: string | number,
-  name: string
+  deckID: string | number,
+  deckName: string
 }

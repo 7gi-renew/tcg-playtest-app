@@ -1,8 +1,8 @@
 import { DeckListParams } from "../types/DeckListParams";
 
 export const deckListsData: DeckListParams[] = [
-  { id: 1, name: "赤単" },
-  { id: 2, name: "青単" },
-  { id: 3, name: "黒単" },
-  { id: 4, name: "白単" },
+  { deckID: 1, deckName: "赤単" },
+  { deckID: 2, deckName: "青単" },
+  { deckID: 3, deckName: "黒単" },
+  { deckID: 4, deckName: "白単" },
 ]

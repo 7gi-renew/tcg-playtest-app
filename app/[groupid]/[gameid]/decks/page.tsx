@@ -13,10 +13,10 @@ export default function Page() {
         <Suspense>
           {deckListsData.map((item) => {
             return (
-              <div key={item.id}>
-                <Link href={`decks/${item.id}/`}>
-                  <p>デッキID：{item.id}</p>
-                  <p>デッキ名：{item.name}</p>
+              <div key={item.deckID}>
+                <Link href={`decks/${item.deckID}/`}>
+                  <p>デッキID：{item.deckID}</p>
+                  <p>デッキ名：{item.deckName}</p>
                 </Link>
               </div>
             )
