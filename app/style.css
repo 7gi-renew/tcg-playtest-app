@@ -5,6 +5,14 @@ button{
   cursor: pointer;
 }
 
+body {
+  position: relative;
+}
+
+#root {
+  isolation: isolate;
+}
+
 /* ラジオボタンのCSS(仮) */
 .RadioGroupRoot {
 	display: flex;
