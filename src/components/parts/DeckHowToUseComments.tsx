@@ -7,7 +7,7 @@ interface formData {
 
 import { Drawer } from "@base-ui/react";
 import { ChangeEvent, useState } from "react"
-import styles from '../../../app/index.module.css';
+import styles from '@/app/index.module.css';
 
 export default function DeckHowToUseComments() {
   const [formText, setFormText] = useState<string>("");
@@ -62,7 +62,7 @@ export default function DeckHowToUseComments() {
             </Drawer.Viewport>
           </Drawer.Portal>
         </Drawer.Root>
-      </div >
+      </div>
       <div>
         {commentItem.map((item) => {
           return (

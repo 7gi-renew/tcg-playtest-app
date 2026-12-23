@@ -7,12 +7,12 @@ export default function Page() {
     <>
       <p>これはデッキ一覧のページです</p>
       <Suspense>
-        {deckListsData.map((item) => {
+        {deckListsData.map((deck) => {
           return (
-            <div key={item.deckid}>
-              <Link href={`decks/${item.deckid}/`}>
-                <p>デッキID：{item.deckid}</p>
-                <p>デッキ名：{item.deckName}</p>
+            <div key={deck.id}>
+              <Link href={`decks/${deck.id}/`}>
+                <p>デッキID：{deck.id}</p>
+                <p>デッキ名：{deck.name}</p>
               </Link>
             </div>
           )

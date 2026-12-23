@@ -4,11 +4,12 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import DeckListImage from "../parts/DeckListImage";
 import DeckHowToUseComments from "../parts/DeckHowToUseComments";
+import DeckOpponents from "../parts/DeckOpponents";
 
 export default async function DeckItem({ params }: DeckParams) {
-  const { deckid } = await params;
+  const { deckId } = await params;
 
-  const deckData = deckListsData.find((elem) => elem.deckid === Number(deckid));
+  const deckData = deckListsData.find((elem) => elem.id === Number(deckId));
 
   if (!deckData) {
     notFound();
@@ -21,13 +22,14 @@ export default async function DeckItem({ params }: DeckParams) {
         <Link href={`../decks`}>一覧へ戻る</Link>
       </div>
       <div>
-        <p>デッキID：{deckid}</p>
-        <p>デッキ名：{deckData.deckName}</p>
+        <p>デッキID：{deckData.id}</p>
+        <p>デッキ名：{deckData.name}</p>
       </div>
       <div>
         <p>デッキリスト</p>
         <DeckListImage />
         <DeckHowToUseComments />
+        <DeckOpponents deckId={deckData.id} />
       </div>
       <div></div>
     </>
