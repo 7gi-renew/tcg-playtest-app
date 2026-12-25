@@ -1,13 +1,12 @@
 "use client"
 
-import { Drawer } from "@base-ui/react";
-import { SegmentedControl } from "@radix-ui/themes";
-import { RadioGroup, Dialog } from "radix-ui";
-import { ChangeEvent, useState } from "react";
+import { Drawer, Radio, RadioGroup, Toggle, ToggleGroup } from "@base-ui/react";
+import React, { ChangeEvent, useState } from "react";
 import styles from '../../../../index.module.css';
 
 
 export default function Page() {
+  const id = React.useId();
   const [playOrder, setPlayOrder] = useState<string>("before");
   const [result, setResult] = useState<string>("win");
   const [memo, setMemo] = useState<string>("");
@@ -28,6 +27,10 @@ export default function Page() {
     setMemo(e.target.value);
   }
 
+  const changePlayOrder = (e) => {
+    if (e.length > 0) setPlayOrder(e[0]);
+  }
+
   const getMemo = () => {
     setPostMemo(memo)
   };
@@ -41,54 +44,53 @@ export default function Page() {
     console.log(modalOrderLabel[playOrder])
     console.log(modalResultLabel[result])
     console.log(`一言メモ:${postMemo}`)
+
+    setMemo("");
+    setPostMemo("");
   };
 
   return (
     <div>
-      {/* 先攻後攻の入力欄 */}
-      <SegmentedControl.Root value={playOrder} onValueChange={setPlayOrder} size="2">
-        <SegmentedControl.Item value="before">先攻</SegmentedControl.Item>
-        <SegmentedControl.Item value="after">後攻</SegmentedControl.Item>
-      </SegmentedControl.Root>
+      <ToggleGroup aria-label="Text alignment" value={[playOrder]} onValueChange={changePlayOrder} className={styles.Panel}>
+        <Toggle aria-label="先攻" value="before" className={styles.Button}>
+          先攻
+        </Toggle>
+        <Toggle aria-label="後攻" value="after" className={styles.Button}>
+          後攻
+        </Toggle>
+      </ToggleGroup>
       {/* 試合結果の入力欄 */}
-      <form>
-        <RadioGroup.Root
-          className="RadioGroupRoot"
-          aria-label="View density"
-          value={result}
-          onValueChange={setResult}
-        >
-          <div style={{ display: "flex", alignItems: "center" }}>
-            <RadioGroup.Item className="RadioGroupItem" value="win" id="r1">
-              <RadioGroup.Indicator className="RadioGroupIndicator" />
-            </RadioGroup.Item>
-            <label className="Label" htmlFor="r1">
-              勝利
-            </label>
-          </div>
-          <div style={{ display: "flex", alignItems: "center" }}>
-            <RadioGroup.Item className="RadioGroupItem" value="single-lose" id="r2">
-              <RadioGroup.Indicator className="RadioGroupIndicator" />
-            </RadioGroup.Item>
-            <label className="Label" htmlFor="r2">
-              敗北
-            </label>
-          </div>
-          <div style={{ display: "flex", alignItems: "center" }}>
-            <RadioGroup.Item className="RadioGroupItem" value="double-lose" id="r3">
-              <RadioGroup.Indicator className="RadioGroupIndicator" />
-            </RadioGroup.Item>
-            <label className="Label" htmlFor="r3">
-              両者敗北
-            </label>
-          </div>
-        </RadioGroup.Root>
-      </form>
+
+      <RadioGroup aria-labelledby={id} value={result} onValueChange={setResult} className={styles.RadioGroup}>
+        <div className={styles.Caption} id={id}>
+          先攻・後攻
+        </div>
+        <label className={styles.Item}>
+          <Radio.Root value="win" className={styles.Radio}>
+            <Radio.Indicator className={styles.Indicator} />
+          </Radio.Root>
+          勝利
+        </label>
+
+        <label className={styles.Item}>
+          <Radio.Root value="single-lose" className={styles.Radio}>
+            <Radio.Indicator className={styles.Indicator} />
+          </Radio.Root>
+          敗北
+        </label>
+
+        <label className={styles.Item}>
+          <Radio.Root value="double-lose" className={styles.Radio}>
+            <Radio.Indicator className={styles.Indicator} />
+          </Radio.Root>
+          両者敗北
+        </label>
+      </RadioGroup>
       <Drawer.Root swipeDirection="right">
         <Drawer.Trigger className={styles.Button}>Open drawer</Drawer.Trigger>
         <Drawer.Portal>
-          <Drawer.Backdrop onClick={clearMemo} className={styles.Backdrop} />
-          <Drawer.Viewport className={styles.Viewport}>
+          <Drawer.Backdrop className={styles.Backdrop} />
+          <Drawer.Viewport onClick={clearMemo} className={styles.Viewport}>
             <Drawer.Popup className={styles.Popup}>
               <Drawer.Content className={styles.Content}>
                 <Drawer.Title className={styles.Title}>一言メモ</Drawer.Title>

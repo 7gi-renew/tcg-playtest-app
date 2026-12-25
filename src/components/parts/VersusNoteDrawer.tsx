@@ -4,7 +4,6 @@
 import React, { ChangeEvent, useState } from "react";
 import { Drawer, Radio, RadioGroup } from "@base-ui/react";
 import styles from '@/app/index.module.css';
-import { versusNoteData } from "@/src/data/VersusNoteData";
 
 export default function VersusNoteDrawer({ addData }) {
   const id = React.useId();
