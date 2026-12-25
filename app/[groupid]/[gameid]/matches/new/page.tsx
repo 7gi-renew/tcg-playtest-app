@@ -2,7 +2,7 @@
 
 import { Drawer, Radio, RadioGroup, Toggle, ToggleGroup } from "@base-ui/react";
 import React, { ChangeEvent, useState } from "react";
-import styles from '../../../../index.module.css';
+import styles from '@app/index.module.css';
 
 
 export default function Page() {

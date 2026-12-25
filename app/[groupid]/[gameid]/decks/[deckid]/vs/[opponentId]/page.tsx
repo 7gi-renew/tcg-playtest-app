@@ -1,5 +1,5 @@
 
-import VersusItem from "@/src/components/Items/VersusItem";
+import VersusItem from "@/src/features/section/VersusItem";
 import { VersusParams } from "@/src/types/VersusParams";
 import { Suspense } from "react";
 
