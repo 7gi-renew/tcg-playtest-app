@@ -19,8 +19,8 @@ export default function Page() {
 
   const modalResultLabel: Record<string, string> = {
     "win": "勝ち",
-    "single-lose": "負け",
-    "double-lose": "両者敗北",
+    "single-loss": "負け",
+    "double-loss": "両者敗北",
   }
 
   const changeMemo = (e: ChangeEvent<HTMLInputElement>) => {
@@ -73,14 +73,14 @@ export default function Page() {
         </label>
 
         <label className={styles.Item}>
-          <Radio.Root value="single-lose" className={styles.Radio}>
+          <Radio.Root value="single-loss" className={styles.Radio}>
             <Radio.Indicator className={styles.Indicator} />
           </Radio.Root>
           敗北
         </label>
 
         <label className={styles.Item}>
-          <Radio.Root value="double-lose" className={styles.Radio}>
+          <Radio.Root value="double-loss" className={styles.Radio}>
             <Radio.Indicator className={styles.Indicator} />
           </Radio.Root>
           両者敗北

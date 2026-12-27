@@ -1,10 +1,11 @@
 "use client"
 
-import { Radio, RadioGroup } from "@base-ui/react";
+import { RadioGroup } from "@base-ui/react";
 import styles from '@/app/index.module.css';
 import React, { useState } from "react";
 import { versusMemoData } from "@/src/data/VersusMemoData";
-
+import RadioToggles from "@/src/components/RadioToggles";
+import RadioToggleItem from "@/src/components/parts/RadioToggleItem";
 export default function VersusMemo() {
   const id = React.useId();
 
@@ -17,22 +18,15 @@ export default function VersusMemo() {
 
     <>
       <p>一言メモ</p>
+
+      <RadioToggles id={id} value={noteResult} onValueChange={setNoteResult}>
+        <RadioToggleItem value="win" label="勝利時" />
+        <RadioToggleItem value="loss" label="敗北時" />
+      </RadioToggles>
       <RadioGroup aria-labelledby={id} value={noteResult} onValueChange={setNoteResult} className={styles.RadioGroup}>
         <div className={styles.Caption} id={id}>
           勝敗
         </div>
-        <label className={styles.Item}>
-          <Radio.Root value="win" className={styles.Radio}>
-            <Radio.Indicator className={styles.Indicator} />
-          </Radio.Root>
-          勝利時
-        </label>
-        <label className={styles.Item}>
-          <Radio.Root value="lose" className={styles.Radio}>
-            <Radio.Indicator className={styles.Indicator} />
-          </Radio.Root>
-          敗北時
-        </label>
       </RadioGroup>
       <p>実際のノート</p>
       {filteredVersusMemo.map((memo) => {
