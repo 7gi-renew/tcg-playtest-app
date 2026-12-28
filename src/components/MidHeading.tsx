@@ -1,3 +1,5 @@
+// ページの中間の見出しのUI
+
 interface props {
   text: string;
 }

@@ -1,3 +1,5 @@
+// 一言メモのUI
+
 import { cdate } from "cdate";
 import Link from "next/link";
 

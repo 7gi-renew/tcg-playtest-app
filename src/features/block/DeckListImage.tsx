@@ -19,7 +19,7 @@ export default function DeckListImage() {
   return (
     <>
       <input type="file" accept="image/*" onChange={registerDeckImage} />
-      <Image src={deckImage} alt="デッキ画像" width={500} height={500} />
+      <Image src={deckImage} alt="デッキ画像" width={30} height={30} />
     </>
   )
 }

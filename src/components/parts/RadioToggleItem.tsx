@@ -1,3 +1,5 @@
+// トグルの一要素
+
 import { Radio } from "@base-ui/react";
 
 interface props {

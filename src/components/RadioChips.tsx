@@ -1,4 +1,6 @@
 
+// ラジオボタンを囲む部分のコンポーネント
+
 import { RadioGroup } from "@base-ui/react";
 import { ReactNode } from "react";
 

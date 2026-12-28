@@ -63,11 +63,11 @@
 }
 
 .Backdrop {
-  --backdrop-opacity: 0.2;
+  --backdrop-opacity: 0.45;
   --bleed: 3rem;
   position: fixed;
   inset: 0;
-  background-color: black;
+  background-color: #111116;
   opacity: calc(var(--backdrop-opacity) * (1 - var(--drawer-swipe-progress)));
   transition-duration: 450ms;
   transition-property: opacity;
@@ -78,9 +78,6 @@
     min-height: 100dvh;
   }
 
-  @media (prefers-color-scheme: dark) {
-    --backdrop-opacity: 0.7;
-  }
 
   &[data-starting-style],
   &[data-ending-style] {
@@ -110,13 +107,11 @@
     position: fixed;
     inset-inline: 0;
     bottom: 0;
+    max-width: 430px;
+    margin-inline: auto;
     height: var(--bleed);
     background-color: white;
     pointer-events: none;
-
-    @media (prefers-color-scheme: dark) {
-      background-color: oklch(14.5% 0 0deg);
-    }
   }
 
   &[data-closed]::after {
@@ -125,9 +120,9 @@
 }
 
 .Content {
+  box-sizing: border-box;
   width: 100%;
-  max-width: 22.5rem;
-  margin: 0 auto;
+  padding: 0.5rem 1rem 1.75rem;
 }
 
 .Popup {
@@ -137,15 +132,16 @@
   display: flex;
   flex-direction: column;
   width: 100%;
+  max-width: 430px;
   max-height: calc(100% - var(--top-margin));
   padding-bottom: max(0px, calc(var(--drawer-snap-point-offset) + var(--drawer-swipe-movement-y)));
-  border-top: 1px solid oklch(14.5% 0 0deg);
+  border-radius: 24px 24px 0 0;
   background-color: white;
-  color: oklch(14.5% 0 0deg);
+  color: var(--color-ink);
   outline: 0;
   overflow: visible;
   touch-action: none;
-  box-shadow: 0.25rem 0.25rem 0 rgb(0 0 0 / 12%);
+  box-shadow: 0 -8px 30px rgb(17 17 22 / 18%);
   transition:
     transform 450ms cubic-bezier(0.32, 0.72, 0, 1),
     box-shadow 450ms cubic-bezier(0.32, 0.72, 0, 1);
@@ -154,13 +150,6 @@
 
   @supports (-webkit-touch-callout: none) {
     max-height: calc(100dvh - var(--top-margin));
-  }
-
-  @media (prefers-color-scheme: dark) {
-    border-top: 1px solid white;
-    background-color: oklch(14.5% 0 0deg);
-    color: white;
-    box-shadow: none;
   }
 
   &::after {
@@ -177,7 +166,7 @@
   &[data-ending-style] {
     transform: translateY(calc(100% + 2px));
     padding-bottom: 0;
-    box-shadow: 0.25rem 0.25rem 0 rgb(0 0 0 / 0%);
+    box-shadow: 0 -8px 30px rgb(17 17 22 / 0%);
   }
 
   &[data-ending-style] {
@@ -208,24 +197,79 @@
 }
 
 .Handle {
-  width: 3rem;
-  height: 0.25rem;
-  margin: 0 auto 0.625rem;
-  flex-shrink: 0;
-  background-color: oklch(87% 0 0deg);
+  width: 2.25rem;
+  height: 0.3125rem;
+  margin: 0 auto 0.25rem;
+  border-radius: 3px;
+  background-color: #d4d4da;
+}
 
-  @media (prefers-color-scheme: dark) {
-    background-color: oklch(37.1% 0 0deg);
-  }
+.Header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 2.75rem;
 }
 
 .Title {
   margin: 0;
-  font-size: 1rem;
-  line-height: 1.5rem;
+  font-size: 17px;
+  line-height: 1.5;
   font-weight: 700;
   text-align: center;
   cursor: default;
+}
+
+.CancelButton,
+.SaveButton {
+  min-height: 2.75rem;
+  font-size: 15px;
+}
+
+.CancelButton {
+  justify-self: start;
+  padding-right: 0.75rem;
+  font-weight: 500;
+  color: var(--color-ink-2);
+}
+
+.SaveButton {
+  justify-self: end;
+  padding-left: 0.75rem;
+  font-weight: 700;
+  color: var(--color-accent-color);
+
+  &[data-disabled] {
+    color: #9a9aa4;
+  }
+}
+
+.Body {
+  margin-top: 0.875rem;
+
+  & textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 168px;
+    padding: 0.75rem 0.875rem;
+    resize: none;
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    background-color: #fafafb;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-ink);
+
+    &::placeholder {
+      color: var(--color-ink-4);
+    }
+
+    &:focus {
+      outline: 2px solid var(--color-ink);
+      outline-offset: 1px;
+    }
+  }
 }
 
 .Description {

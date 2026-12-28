@@ -1,3 +1,5 @@
+// 対面ノートのUI
+
 import { cdate } from "cdate";
 import Image from "next/image"
 

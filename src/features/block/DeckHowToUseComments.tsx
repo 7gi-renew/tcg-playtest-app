@@ -5,9 +5,9 @@ interface formData {
   body: string
 }
 
-import { Drawer } from "@base-ui/react";
 import { ChangeEvent, useState } from "react"
 import styles from '@/app/index.module.css';
+import DrawerItem from "@/src/components/DrawerItem";
 
 export default function DeckHowToUseComments() {
   const [formText, setFormText] = useState<string>("");
@@ -42,7 +42,10 @@ export default function DeckHowToUseComments() {
     <>
       <div>
         <p>このデッキの回し方</p>
-        <Drawer.Root swipeDirection="down">
+        <DrawerItem title="回し方を投稿する" direction="down" onCancel={cancelForm} onSave={saveForm}  >
+          <textarea value={formText} onChange={changeForm} name="" id=""></textarea>
+        </DrawerItem>
+        {/* <Drawer.Root swipeDirection="down">
           <Drawer.Trigger className={styles.Button}>投稿する</Drawer.Trigger>
           <Drawer.Portal>
             <Drawer.Backdrop className={styles.Backdrop} />
@@ -61,7 +64,7 @@ export default function DeckHowToUseComments() {
               </Drawer.Popup>
             </Drawer.Viewport>
           </Drawer.Portal>
-        </Drawer.Root>
+        </Drawer.Root> */}
       </div>
       <div>
         {commentItem.map((item) => {
