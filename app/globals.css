@@ -9,10 +9,15 @@
 @theme{
   --color-text-color: #1a1a1a;
   --color-gray1: #5c5c66;
-  --color-border-color: #DCDCE2;
+  --color-border: #DCDCE2;
+  --color-ink: #17171A;
+  --color-ink-2: #3A3A42;
+  --color-ink-3: #5C5C66;
+  --color-ink-4: #6E6E78;
   --color-accent-color: #1D1D22;
   --color-fill: #e9e9e9;
   --color-fill2: #e9e9e9;
+  --color-divider: #efeff3;
 }
 
 @media (prefers-color-scheme: dark) {

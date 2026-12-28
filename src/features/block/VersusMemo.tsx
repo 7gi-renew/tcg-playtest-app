@@ -6,6 +6,8 @@ import React, { useState } from "react";
 import { versusMemoData } from "@/src/data/VersusMemoData";
 import RadioToggles from "@/src/components/RadioToggles";
 import RadioToggleItem from "@/src/components/parts/RadioToggleItem";
+import MidHeading from "@/src/components/MidHeading";
+import MemoComments from "@/src/components/MemoComments";
 export default function VersusMemo() {
   const id = React.useId();
 
@@ -13,13 +15,12 @@ export default function VersusMemo() {
 
   const filteredVersusMemo = versusMemoData.filter((data) => data.result === noteResult).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 
-
   return (
 
     <>
-      <p>一言メモ</p>
+      <MidHeading text="カテゴリ" />
 
-      <RadioToggles id={id} value={noteResult} onValueChange={setNoteResult}>
+      <RadioToggles id={id} value={noteResult} onValueChange={setNoteResult} length={2}>
         <RadioToggleItem value="win" label="勝利時" />
         <RadioToggleItem value="loss" label="敗北時" />
       </RadioToggles>
@@ -29,16 +30,7 @@ export default function VersusMemo() {
         </div>
       </RadioGroup>
       <p>実際のノート</p>
-      {filteredVersusMemo.map((memo) => {
-        return (
-          <div key={memo.id}>
-            <p>記述：{memo.text}</p>
-            <p>ユーザー：{memo.user}</p>
-            <p>日付：{memo.date}</p>
-            <p>先後：{memo.order}</p>
-          </div>
-        )
-      })}
+      <MemoComments array={filteredVersusMemo} hasOrder />
     </>
   )
 }

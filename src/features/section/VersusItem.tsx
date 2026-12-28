@@ -1,8 +1,9 @@
 import { deckListsData } from "@/src/data/DeckListData";
 import { opponentCollection } from "@/src/data/OpponentData";
 import { notFound } from "next/navigation";
-import VersusNotes from "../parts/VersusNotes";
-import VersusMemo from "../parts/VersusMemo";
+import VersusNotes from "../block/VersusNotes";
+import VersusMemo from "../block/VersusMemo";
+
 
 export default async function VersusItem({ params }) {
   const { deckId, opponentId } = await params;
@@ -19,15 +20,17 @@ export default async function VersusItem({ params }) {
   return (
     <>
       <div>
-        <p>自デッキID：{deckData.id}</p>
-        <p>自デッキ名：{deckData.name}</p>
+        <div>
+          <p>自デッキID：{deckData.id}</p>
+          <p>自デッキ名：{deckData.name}</p>
+        </div>
+        <div>
+          <p>対面デッキ名：{opponentData.id}</p>
+          <p>対面デッキ名：{opponentData.name}</p>
+        </div>
+        <VersusNotes />
+        <VersusMemo />
       </div>
-      <div>
-        <p>対面デッキ名：{opponentData.id}</p>
-        <p>対面デッキ名：{opponentData.name}</p>
-      </div>
-      <VersusNotes />
-      <VersusMemo />
     </>
   )
 }
