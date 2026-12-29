@@ -3,11 +3,11 @@
 import { DeckParams } from "@/src/types/DeckParams";
 import { deckListsData } from "@/src/data/DeckListData";
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import DeckListImage from "../block/DeckListImage";
 import DeckHowToUseComments from "../block/DeckHowToUseComments";
 import DeckOpponents from "../block/DeckOpponents";
 import BackLink from "@/src/components/BackLink";
+import { opponentCollection } from "@/src/data/OpponentData";
 
 
 export default async function DeckItem({ params }: DeckParams) {
@@ -28,11 +28,11 @@ export default async function DeckItem({ params }: DeckParams) {
       <div>
         <p className="mt-1 text-[28px] font-bold leading-[36px]">{deckData.name}</p>
       </div>
-      <div>
-        <p>デッキリスト</p>
-        <DeckListImage />
+      <div className="mt-5 flex flex-col gap-2.5 w-full">
+
+        <DeckListImage deckId={deckData.id} />
         <DeckHowToUseComments />
-        <DeckOpponents deckId={deckData.id} />
+        <DeckOpponents array={opponentCollection} deckId={deckData.id} />
       </div>
       <div></div>
     </>

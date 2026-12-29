@@ -18,7 +18,7 @@ export default function VersusMemo() {
   return (
 
     <>
-      <MidHeading text="カテゴリ" />
+      <MidHeading title="カテゴリ" />
 
       <RadioToggles id={id} value={noteResult} onValueChange={setNoteResult} length={2}>
         <RadioToggleItem value="win" label="勝利時" />

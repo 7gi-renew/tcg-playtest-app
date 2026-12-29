@@ -6,8 +6,9 @@ interface formData {
 }
 
 import { ChangeEvent, useState } from "react"
-import styles from '@/app/index.module.css';
 import DrawerItem from "@/src/components/DrawerItem";
+import NoteComments from "@/src/components/NoteComments";
+import MidHeading from "@/src/components/MidHeading";
 
 export default function DeckHowToUseComments() {
   const [formText, setFormText] = useState<string>("");
@@ -41,42 +42,12 @@ export default function DeckHowToUseComments() {
   return (
     <>
       <div>
-        <p>このデッキの回し方</p>
-        <DrawerItem title="回し方を投稿する" direction="down" onCancel={cancelForm} onSave={saveForm}  >
-          <textarea value={formText} onChange={changeForm} name="" id=""></textarea>
+        <MidHeading title="このデッキの回し方" />
+        <DrawerItem title="回し方を投稿する" onCancel={cancelForm} onSave={saveForm}  >
+          <textarea value={formText} onChange={changeForm} name="" id="howto-use-post" className="block w-full placeholder:text-ink-4 focus:outline-2 focus:outline-ink focus:outline-offset-1 mt-3.5 h-[168px] resize-none border border-border rounded-[14px] bg-input py-3 px-3.5 text-[15px] leading-[1.6] text-ink"></textarea>
         </DrawerItem>
-        {/* <Drawer.Root swipeDirection="down">
-          <Drawer.Trigger className={styles.Button}>投稿する</Drawer.Trigger>
-          <Drawer.Portal>
-            <Drawer.Backdrop className={styles.Backdrop} />
-            <Drawer.Viewport className={styles.Viewport}>
-              <Drawer.Popup className={styles.Popup}>
-                <Drawer.Content className={styles.Content}>
-                  <Drawer.Title className={styles.Title}>回し方を投稿する</Drawer.Title>
-                  <Drawer.Description className={styles.Description}>
-                    <textarea value={formText} onChange={changeForm} name="" id=""></textarea>
-                  </Drawer.Description>
-                  <div className={styles.Actions}>
-                    <Drawer.Close className={styles.Button} onClick={() => cancelForm()}>閉じる</Drawer.Close>
-                    <Drawer.Close className={styles.Button} onClick={() => saveForm()}>保存する</Drawer.Close>
-                  </div>
-                </Drawer.Content>
-              </Drawer.Popup>
-            </Drawer.Viewport>
-          </Drawer.Portal>
-        </Drawer.Root> */}
       </div>
-      <div>
-        {commentItem.map((item) => {
-          return (
-            <div key={item.id}>
-              <p>投稿ID：{item.id}</p>
-              <p>内容：{item.body}</p>
-            </div>
-          )
-        })}
-      </div>
-
+      <NoteComments array={commentItem} />
     </>
   )
 }
